@@ -151,7 +151,7 @@ Relevant regressions include [directory sessions](../../tests/directory_session_
 
 ### Navigation and history
 
-The mouse Back and Forward side buttons navigate once per press and not on release. In split view, a press over a browsing pane focuses that pane and uses its own history; over shared chrome the active pane's history applies. They do nothing behind an open dialog or during a captured drag, or when the matching history is empty.
+The mouse Back and Forward side buttons navigate once per press and not on release. In split view, a press over a browsing pane focuses that pane and uses its own history; over shared chrome the active pane's history applies. They do nothing behind an open dialog or during a captured drag, or when the matching history is empty. The archive browser is the exception: with its folder history empty, Back leaves the archive the way Up does at its root, and at the outermost archive it closes the archive page. Until the page's browsing context changes, Forward in the folder view reopens that archive with its folder and history.
 
 F4 opens a terminal in the active pane's current folder regardless of selection, also while the location or search field is focused (its text is neither submitted nor cleared); dialogs block it. Terminal actions require an accessible native folder and follow the terminal selection order. Entering a folder from the keyboard selects its first item and going up selects the folder left. Filter mode narrows the live listing by a literal, case-insensitive name substring without entering subfolders, and Select Names keeps explicit searches recursive.
 

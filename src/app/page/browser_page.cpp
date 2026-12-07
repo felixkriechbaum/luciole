@@ -666,7 +666,9 @@ bool BrowserPage::dimsWindow() const {
 bool BrowserPage::overlay() const { return m_archiveController.open() || m_diskUsageController.open(); }
 
 void BrowserPage::overlayNavigate(bool back) {
-  if (m_diskUsageController.open()) {
+  if (m_archiveController.open()) {
+    m_archiveController.navigateHistory(back);
+  } else if (m_diskUsageController.open()) {
     m_diskUsageController.navigateHistory(back);
   }
 }
@@ -1516,7 +1518,8 @@ luciole::ActionContext BrowserPage::actionContext() const {
       .context = browser().contextSerial(),
       .query = browser().searchQuery(),
       .canBack = m_miller.enabled() ? m_miller.canBack() : m_browser.canBack(),
-      .canForward = m_miller.enabled() ? m_miller.canForward() : m_browser.canForward(),
+      .canForward =
+          (m_miller.enabled() ? m_miller.canForward() : m_browser.canForward()) || m_archiveController.canReenter(),
       .canUp = browser().canUp(),
       .operationsBusy =
           m_jobs.busy() || m_transferController.pastePending() || m_transferController.extractionPending(),
@@ -2061,6 +2064,10 @@ void BrowserPage::revealOnReload(std::vector<luciole::Location> targets) {
 }
 
 void BrowserPage::navigateHistory(bool back) {
+  if (!back && m_archiveController.canReenter()) {
+    m_archiveController.reenter();
+    return;
+  }
   if (!m_miller.enabled()) {
     (void)(back ? m_browser.back() : m_browser.forward());
     return;
