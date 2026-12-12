@@ -379,6 +379,8 @@ void ArchiveController::close() {
   m_page.focusFileList();
   auto* view = std::exchange(m_view, nullptr);
   auto removed = m_page.sceneRoot().removeChild(view);
+  // Refreshes the toolbar, whose Forward button can now reopen the archive.
+  m_page.requestSync();
   m_page.surface().requestLayout();
 }
 
